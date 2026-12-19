@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Fixed config validation: booleans are no longer accepted as integers, and
+  CLI overrides are validated with the same rules as `config.json`.
+- Added 29 offline unit tests for config validation and the Linux state machine
+  (`linux/test_rockstar_retry.py`).
+- Hardened the C# build: culture-invariant number parsing and a check on
+  `GetWindowText`.
+
 ## 1.2.0
 
 - **Windows feature parity:** published the C# source under `windows-src/` and

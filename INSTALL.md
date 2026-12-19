@@ -106,6 +106,9 @@ CLI flags override values from `config.json` (copy `config.example.json` to
 Config keys: `interval`, `cooldown_seconds`, `threshold`, `hotkey`, `kill_key`,
 `launcher_title`, `hover_ticks`, `max_clicks`, `dry_run`, `headless`, `verbose`.
 
+Offline tests (no X11 required): `python3 linux/test_rockstar_retry.py` — 29
+tests covering config validation and the monitoring state machine.
+
 ## Overrides for installers
 
 ```bash

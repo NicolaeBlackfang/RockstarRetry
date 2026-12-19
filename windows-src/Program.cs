@@ -91,14 +91,14 @@ namespace RockstarRetryFixed
                     string value = Convert.ToString(pair.Value, CultureInfo.InvariantCulture);
                     switch (pair.Key)
                     {
-                        case "interval": settings.interval = int.Parse(value); break;
-                        case "cooldown_seconds": settings.cooldown_seconds = int.Parse(value); break;
+                        case "interval": settings.interval = int.Parse(value, CultureInfo.InvariantCulture); break;
+                        case "cooldown_seconds": settings.cooldown_seconds = int.Parse(value, CultureInfo.InvariantCulture); break;
                         case "threshold": settings.threshold = double.Parse(value, CultureInfo.InvariantCulture); break;
                         case "hotkey": settings.hotkey = value; break;
                         case "kill_key": settings.kill_key = value; break;
                         case "launcher_title": settings.launcher_title = value; break;
-                        case "hover_ticks": settings.hover_ticks = int.Parse(value); break;
-                        case "max_clicks": settings.max_clicks = int.Parse(value); break;
+                        case "hover_ticks": settings.hover_ticks = int.Parse(value, CultureInfo.InvariantCulture); break;
+                        case "max_clicks": settings.max_clicks = int.Parse(value, CultureInfo.InvariantCulture); break;
                         case "dry_run": settings.dry_run = bool.Parse(value); break;
                         case "verbose": settings.verbose = bool.Parse(value); break;
                         default: throw new InvalidDataException("Unknown config key: " + pair.Key);
@@ -314,7 +314,8 @@ namespace RockstarRetryFixed
         private bool IsLauncher(IntPtr hwnd)
         {
             var sb = new StringBuilder(512);
-            Native.GetWindowText(hwnd, sb, sb.Capacity);
+            if (Native.GetWindowText(hwnd, sb, sb.Capacity) == 0)
+                return false;
             return sb.ToString().IndexOf(_cfg.launcher_title,
                 StringComparison.OrdinalIgnoreCase) >= 0;
         }
@@ -445,16 +446,16 @@ namespace RockstarRetryFixed
                         case "--dry-run": Override.DryRun = true; break;
                         case "--verbose": Override.Verbose = true; break;
                         case "--version": showVersion = true; break;
-                        case "--interval": Override.Interval = int.Parse(Value(args, ref i)); break;
-                        case "--cooldown": Override.Cooldown = int.Parse(Value(args, ref i)); break;
+                        case "--interval": Override.Interval = int.Parse(Value(args, ref i), CultureInfo.InvariantCulture); break;
+                        case "--cooldown": Override.Cooldown = int.Parse(Value(args, ref i), CultureInfo.InvariantCulture); break;
                         case "--threshold":
                             Override.Threshold = double.Parse(Value(args, ref i), CultureInfo.InvariantCulture);
                             break;
                         case "--hotkey": Override.Hotkey = Value(args, ref i); break;
                         case "--kill-key": Override.KillKey = Value(args, ref i); break;
                         case "--launcher-title": Override.LauncherTitle = Value(args, ref i); break;
-                        case "--hover-ticks": Override.HoverTicks = int.Parse(Value(args, ref i)); break;
-                        case "--max-clicks": Override.MaxClicks = int.Parse(Value(args, ref i)); break;
+                        case "--hover-ticks": Override.HoverTicks = int.Parse(Value(args, ref i), CultureInfo.InvariantCulture); break;
+                        case "--max-clicks": Override.MaxClicks = int.Parse(Value(args, ref i), CultureInfo.InvariantCulture); break;
                         default: throw new ArgumentException("Unknown option: " + args[i]);
                     }
                 }

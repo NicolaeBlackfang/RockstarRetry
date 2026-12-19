@@ -112,6 +112,37 @@ def _mask_shift(mask):
     return shift, mask if mask else 1
 
 
+def validate_config(cfg):
+    """Validate a full settings dict, including values supplied on the CLI."""
+    unknown = sorted(set(cfg) - set(DEFAULT_CONFIG))
+    if unknown:
+        raise ValueError("unknown config key(s): %s" % ", ".join(unknown))
+    for key, value in cfg.items():
+        expected = type(DEFAULT_CONFIG[key])
+        if expected is bool:
+            if not isinstance(value, bool):
+                raise ValueError("config key %r must be bool" % key)
+        elif expected is int:
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise ValueError("config key %r must be int" % key)
+        elif expected is float:
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise ValueError("config key %r must be float" % key)
+            cfg[key] = float(value)
+        elif not isinstance(value, expected):
+            raise ValueError("config key %r must be %s" % (key, expected.__name__))
+    if cfg["hotkey"] not in KEYSYMS:
+        raise ValueError("unsupported hotkey %r (see KEYSYMS)" % cfg["hotkey"])
+    if cfg["kill_key"] not in KEYSYMS:
+        raise ValueError("unsupported kill_key %r (see KEYSYMS)" % cfg["kill_key"])
+    if not 0 <= cfg["threshold"] <= 1:
+        raise ValueError("threshold must be between 0 and 1")
+    for key in ("interval", "cooldown_seconds", "hover_ticks", "max_clicks"):
+        if cfg[key] < 0:
+            raise ValueError("%s must be >= 0" % key)
+    return cfg
+
+
 def load_config(path=None, required=False):
     """Load JSON settings, merged over DEFAULT_CONFIG.
 
@@ -129,24 +160,8 @@ def load_config(path=None, required=False):
         data = json.load(handle)
     if not isinstance(data, dict):
         raise ValueError("config must be a JSON object")
-    unknown = sorted(set(data) - set(DEFAULT_CONFIG))
-    if unknown:
-        raise ValueError("unknown config key(s): %s" % ", ".join(unknown))
-    for key, value in data.items():
-        expected = type(DEFAULT_CONFIG[key])
-        if not isinstance(value, expected):
-            raise ValueError("config key %r must be %s" % (key, expected.__name__))
     cfg.update(data)
-    if cfg["hotkey"] not in KEYSYMS:
-        raise ValueError("unsupported hotkey %r (see KEYSYMS)" % cfg["hotkey"])
-    if cfg["kill_key"] not in KEYSYMS:
-        raise ValueError("unsupported kill_key %r (see KEYSYMS)" % cfg["kill_key"])
-    if not 0 <= cfg["threshold"] <= 1:
-        raise ValueError("threshold must be between 0 and 1")
-    for key in ("interval", "cooldown_seconds", "hover_ticks", "max_clicks"):
-        if cfg[key] < 0:
-            raise ValueError("%s must be >= 0" % key)
-    return cfg
+    return validate_config(cfg)
 
 
 class X11:
@@ -829,6 +844,11 @@ def main(argv=None):
         "headless": args.headless,
     }
     cfg.update({key: value for key, value in overrides.items() if value is not None})
+    try:
+        validate_config(cfg)
+    except Exception as exc:
+        print("config error: %s" % exc, file=sys.stderr)
+        return 2
 
     logging.basicConfig(
         level=logging.DEBUG if cfg["verbose"] else logging.INFO,

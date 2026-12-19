@@ -108,6 +108,20 @@ RockstarRetryFixed.exe --config config.json
 CLI flags override values from `config.json`. See [INSTALL.md](INSTALL.md) or
 [windows/README.md](windows/README.md) for the full option list.
 
+## Tests
+
+The Linux build has 29 offline unit tests covering config validation and the
+click/cooldown/hotkey/kill-key/dry-run/limit state machine — no X11 or game
+needed:
+
+```bash
+python3 linux/test_rockstar_retry.py
+```
+
+`python3 linux/RockstarRetryFixed.py --selftest` is a shorter built-in check.
+The Windows build is compile-verified with 0 warnings; it has not been run
+against a real Rockstar Games Launcher here.
+
 See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Acknowledgments
