@@ -1,4 +1,4 @@
-## RockstarRetry
+# RockstarRetry
 
 Auto-click the yellow **RETRY** button in the Rockstar Games Launcher, with a
 180-second cooldown. Available for Windows and Linux.
