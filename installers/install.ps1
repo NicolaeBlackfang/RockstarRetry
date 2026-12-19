@@ -1,6 +1,6 @@
 # One-command installer for Windows (PowerShell 5+ or 7).
 #
-#   irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/installers/install.ps1 | iex
 #
 # Environment overrides:
 #   $env:REPO = "owner/repo"; $env:BRANCH = "main"; $env:INSTALL_DIR = "..."
@@ -18,12 +18,12 @@ if (-not (Get-Command Invoke-WebRequest -ErrorAction SilentlyContinue)) {
 Write-Host "==> Downloading RockstarRetryFixed for Windows from $Repo ($Branch)"
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 $zip = Join-Path $InstallDir "GTA-Retry-Fixed.zip"
-Invoke-WebRequest -Uri "$Base/GTA-Retry-Fixed.zip" -OutFile $zip -UseBasicParsing
+Invoke-WebRequest -Uri "$Base/packages/windows/GTA-Retry-Fixed.zip" -OutFile $zip -UseBasicParsing
 
 # Also keep the Linux build handy for WSL users.
 try {
     $linuxZip = Join-Path $InstallDir "RockstarRetryFixed-Linux.zip"
-    Invoke-WebRequest -Uri "$Base/RockstarRetryFixed-Linux.zip" -OutFile $linuxZip -UseBasicParsing
+    Invoke-WebRequest -Uri "$Base/packages/linux/RockstarRetryFixed-Linux.zip" -OutFile $linuxZip -UseBasicParsing
 } catch {
     Write-Warning "Linux package could not be downloaded (Windows install continues)."
 }

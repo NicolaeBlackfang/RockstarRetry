@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-command installer for Linux / macOS / WSL.
 #
-#   curl -fsSL https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/installers/install.sh | bash
 #
 # Environment overrides:
 #   REPO=owner/repo  BRANCH=main  INSTALL_DIR=~/.local/share/rockstar-retry
@@ -19,7 +19,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 echo "==> Downloading RockstarRetryFixed for Linux from ${REPO} (${BRANCH})"
-curl -fsSL "${BASE}/RockstarRetryFixed-Linux.zip" -o "${TMP}/linux.zip"
+curl -fsSL "${BASE}/packages/linux/RockstarRetryFixed-Linux.zip" -o "${TMP}/linux.zip"
 
 mkdir -p "$INSTALL_DIR"
 unzip -oq "${TMP}/linux.zip" -d "$TMP/pkg"

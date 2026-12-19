@@ -1,55 +1,89 @@
 # Installation
 
-Pick **one** command for your operating system. Both installers download the
-matching build from the repository and create a launcher.
+Everything is downloaded directly from GitHub. Pick **one** of the methods below.
 
-## Linux / macOS / WSL
+## One-command installers (recommended)
+
+### Linux / macOS / WSL
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/installers/install.sh | bash
 ```
 
-This installs to `~/.local/share/rockstar-retry`, adds
-`~/.local/bin/rockstar-retry`, and creates a desktop entry.
-
-Run it:
+Installs to `~/.local/share/rockstar-retry`, adds `~/.local/bin/rockstar-retry`,
+and creates a desktop entry.
 
 ```bash
 rockstar-retry              # GUI (needs python3-tk)
 rockstar-retry --headless   # console mode (no tkinter needed)
 ```
 
-Requirements: Python 3, libX11, libXtst (or `xdotool`), and an X11/XWayland
-display. `ffmpeg` is optional as a capture fallback.
-
-## Windows (PowerShell)
+### Windows (PowerShell 5+ or 7)
 
 ```powershell
-irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/installers/install.ps1 | iex
 ```
 
-This installs to `%LOCALAPPDATA%\RockstarRetryFixed` and adds a
-**Rockstar Retry** shortcut to the Start Menu.
+Installs to `%LOCALAPPDATA%\RockstarRetryFixed`, adds a **Rockstar Retry** Start
+Menu shortcut, and also saves the Linux package for WSL users.
 
-Run it from the Start Menu, or:
+Run from the Start Menu, or:
 
 ```powershell
 & "$env:LOCALAPPDATA\RockstarRetryFixed\Start-Retry.cmd"
 ```
 
-## Optional overrides
+## Direct download commands (no installer script)
 
-Set these before running an installer if you need a different source:
+### Linux
+
+Download, extract and run in one line:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/packages/linux/RockstarRetryFixed-Linux.zip -o ~/rockstar-retry-linux.zip && unzip -oq ~/rockstar-retry-linux.zip -d ~/rockstar-retry && chmod +x ~/rockstar-retry/linux/Start-Retry.sh ~/rockstar-retry/linux/RockstarRetryFixed.py && ~/rockstar-retry/linux/Start-Retry.sh
+```
+
+Just download the archive:
+
+```bash
+curl -fLO https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/packages/linux/RockstarRetryFixed-Linux.zip
+```
+
+### Windows
+
+Download, extract and run in one line:
+
+```powershell
+$u='https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/packages/windows/GTA-Retry-Fixed.zip'; $z="$env:USERPROFILE\rockstar-retry-windows.zip"; $d="$env:USERPROFILE\rockstar-retry"; irm $u -OutFile $z; Expand-Archive $z -DestinationPath $d -Force; & "$d\Start-Retry.cmd"
+```
+
+Just download the archive:
+
+```powershell
+irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/packages/windows/GTA-Retry-Fixed.zip -OutFile GTA-Retry-Fixed.zip
+```
+
+## Requirements
+
+**Linux:** Python 3, libX11, libXtst (or `xdotool`), and an X11/XWayland display.
+`tkinter` (`python3-tk`) is needed only for the GUI; without it use `--headless`.
+`ffmpeg` is an optional screen-capture fallback.
+
+**Windows:** .NET Framework 4.0 or newer (the original WinForms executable).
+
+## Overrides
+
+Installers accept a different source branch/repo and install directory:
 
 ```bash
 # Linux/macOS
-REPO=owner/repo BRANCH=main INSTALL_DIR=/opt/rockstar-retry \
-  bash <(curl -fsSL https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/install.sh)
+REPO=NicolaeBlackfang/RockstarRetry BRANCH=main INSTALL_DIR=/opt/rockstar-retry \
+  bash <(curl -fsSL https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/installers/install.sh)
 ```
 
 ```powershell
-$env:REPO = "owner/repo"; $env:BRANCH = "main"
-irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/install.ps1 | iex
+$env:REPO = "NicolaeBlackfang/RockstarRetry"; $env:BRANCH = "main"
+irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/installers/install.ps1 | iex
 ```
 
 ## Usage (both platforms)
@@ -61,5 +95,6 @@ irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/instal
 
 ## Uninstall
 
-- Linux: `rm -rf ~/.local/share/rockstar-retry ~/.local/bin/rockstar-retry ~/.local/share/applications/rockstar-retry.desktop`
-- Windows: delete `%LOCALAPPDATA%\RockstarRetryFixed` and the Start Menu shortcut.
+- Installer (Linux): `rm -rf ~/.local/share/rockstar-retry ~/.local/bin/rockstar-retry ~/.local/share/applications/rockstar-retry.desktop`
+- Installer (Windows): delete `%LOCALAPPDATA%\RockstarRetryFixed` and the Start Menu shortcut.
+- Direct download: delete `~/rockstar-retry` (Linux) or `%USERPROFILE%\rockstar-retry` (Windows).

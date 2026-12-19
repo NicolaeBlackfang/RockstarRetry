@@ -1,6 +1,6 @@
 # RockstarRetryFixed for Linux
 
-This is a Linux port of the Windows tool in `../working/`. It keeps the same
+This is a Linux port of the Windows tool in `../windows/`. It keeps the same
 behaviour:
 
 - Small always-on-top window titled **Rockstar Retry** (top-right of the screen)
@@ -45,5 +45,5 @@ Optional flags:
   button appears.
 - On a Wayland-only session the launcher must be running under XWayland (e.g.
   Wine/Proton), since X11 is used to read the screen and input state.
-- The original Windows build (`../working/Start-Retry.cmd` and
-  `../working/RockstarRetryFixed.exe`) is left untouched.
+- The original Windows build (`../windows/Start-Retry.cmd` and
+  `../windows/RockstarRetryFixed.exe`) is left untouched.
