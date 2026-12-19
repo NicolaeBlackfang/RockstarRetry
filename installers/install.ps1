@@ -3,11 +3,11 @@
 #   irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/installers/install.ps1 | iex
 #
 # Environment overrides:
-#   $env:VERSION = "v1.1.0"; $env:INSTALL_DIR = "..."
+#   $env:VERSION = "v1.2.0"; $env:INSTALL_DIR = "..."
 $ErrorActionPreference = "Stop"
 
 $Repo = if ($env:REPO) { $env:REPO } else { "NicolaeBlackfang/RockstarRetry" }
-$Version = if ($env:VERSION) { $env:VERSION } else { "v1.1.0" }
+$Version = if ($env:VERSION) { $env:VERSION } else { "v1.2.0" }
 $Base = "https://github.com/$Repo/releases/download/$Version"
 $InstallDir = if ($env:INSTALL_DIR) { $env:INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA "RockstarRetryFixed" }
 

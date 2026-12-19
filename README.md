@@ -1,7 +1,7 @@
 # RockstarRetry
 
 Auto-click the yellow **RETRY** button in the Rockstar Games Launcher, with a
-180-second cooldown. Available for Windows and Linux. Current version: **1.1.0**.
+180-second cooldown. Available for Windows and Linux. Current version: **1.2.0**.
 
 ## Folder structure
 
@@ -12,20 +12,27 @@ RockstarRetry/
 ├── CHANGELOG.md               release history
 ├── LICENSE                    MIT license
 ├── CREDITS.md                 original idea and contributor credits
-├── config.example.json        example Linux configuration
+├── config.example.json        example configuration (shared format)
 ├── installers/                one-command installers
 │   ├── install.sh             Linux / macOS / WSL
 │   └── install.ps1            Windows (PowerShell)
-├── packages/                  source archives (also published as Releases)
+├── packages/                  archives published as Releases
 │   ├── linux/RockstarRetryFixed-Linux.zip
 │   └── windows/GTA-Retry-Fixed.zip
 ├── linux/                     Linux source
 │   ├── RockstarRetryFixed.py
 │   ├── Start-Retry.sh
 │   └── README.md
-└── windows/                   Windows source (extracted from the original zip)
-    ├── RockstarRetryFixed.exe
-    └── Start-Retry.cmd
+├── windows/                   Windows build
+│   ├── RockstarRetryFixed.exe        new v1.2.0 build (C# source)
+│   ├── RockstarRetryFixed-original.exe  untouched original build
+│   ├── RockstarRetryFixed.exe.config
+│   ├── Start-Retry.cmd
+│   ├── config.example.json
+│   └── README.md
+└── windows-src/               C# source for the Windows build
+    ├── RockstarRetryFixed.csproj
+    └── Program.cs
 ```
 
 ## One-command install (recommended)
@@ -45,23 +52,23 @@ irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/instal
 ### Linux — download, verify, extract and run in one command
 
 ```bash
-u=https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0; curl -fsSL $u/RockstarRetryFixed-Linux.zip -o ~/RockstarRetryFixed-Linux.zip && curl -fsSL $u/SHA256SUMS -o ~/SHA256SUMS && (cd ~ && sha256sum -c SHA256SUMS --ignore-missing) && unzip -oq ~/RockstarRetryFixed-Linux.zip -d ~/rockstar-retry && chmod +x ~/rockstar-retry/linux/Start-Retry.sh ~/rockstar-retry/linux/RockstarRetryFixed.py && ~/rockstar-retry/linux/Start-Retry.sh
+u=https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.2.0; curl -fsSL $u/RockstarRetryFixed-Linux.zip -o ~/RockstarRetryFixed-Linux.zip && curl -fsSL $u/SHA256SUMS -o ~/SHA256SUMS && (cd ~ && sha256sum -c SHA256SUMS --ignore-missing) && unzip -oq ~/RockstarRetryFixed-Linux.zip -d ~/rockstar-retry && chmod +x ~/rockstar-retry/linux/Start-Retry.sh ~/rockstar-retry/linux/RockstarRetryFixed.py && ~/rockstar-retry/linux/Start-Retry.sh
 ```
 
 Download only:
 ```bash
-curl -fLO https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0/RockstarRetryFixed-Linux.zip
+curl -fLO https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.2.0/RockstarRetryFixed-Linux.zip
 ```
 
 ### Windows — download, verify, extract and run in one command
 
 ```powershell
-$u='https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0'; $z="$env:USERPROFILE\GTA-Retry-Fixed.zip"; irm "$u/GTA-Retry-Fixed.zip" -OutFile $z; $s=(irm "$u/SHA256SUMS") | Where-Object { $_ -match ' GTA-Retry-Fixed\.zip$' } | Select-Object -First 1; if ($s -and $s.Split()[0] -ne (Get-FileHash -Algorithm SHA256 -Path $z).Hash.ToLowerInvariant()) { throw 'Checksum mismatch' }; $d="$env:USERPROFILE\rockstar-retry"; Expand-Archive $z -DestinationPath $d -Force; & "$d\Start-Retry.cmd"
+$u='https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.2.0'; $z="$env:USERPROFILE\GTA-Retry-Fixed.zip"; irm "$u/GTA-Retry-Fixed.zip" -OutFile $z; $s=(irm "$u/SHA256SUMS") | Where-Object { $_ -match ' GTA-Retry-Fixed\.zip$' } | Select-Object -First 1; if ($s -and $s.Split()[0] -ne (Get-FileHash -Algorithm SHA256 -Path $z).Hash.ToLowerInvariant()) { throw 'Checksum mismatch' }; $d="$env:USERPROFILE\rockstar-retry"; Expand-Archive $z -DestinationPath $d -Force; & "$d\Start-Retry.cmd"
 ```
 
 Download only:
 ```powershell
-irm https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0/GTA-Retry-Fixed.zip -OutFile GTA-Retry-Fixed.zip
+irm https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.2.0/GTA-Retry-Fixed.zip -OutFile GTA-Retry-Fixed.zip
 ```
 
 ## Usage
@@ -72,11 +79,13 @@ irm https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0/G
 4. The helper clicks automatically, then waits 180 seconds before clicking again.
 5. Press **Esc** for an immediate emergency stop.
 
-## Safety and configuration (Linux build)
+## Safety and configuration (both builds)
 
-The Windows executable is the original build. These new options apply to the
-Linux build:
+Both builds support the same options. The original Windows executable is kept
+as `windows/RockstarRetryFixed-original.exe`; `Start-Retry.cmd` runs the new
+feature-rich build.
 
+**Linux**
 ```bash
 ./Start-Retry.sh --dry-run                # log decisions, never click
 ./Start-Retry.sh --max-clicks 10          # stop after 10 clicks
@@ -86,16 +95,26 @@ Linux build:
 ./Start-Retry.sh --config config.json    # JSON settings; see config.example.json
 ```
 
-CLI flags override values from `config.json`. See [INSTALL.md](INSTALL.md) for
-the full option list.
+**Windows**
+```powershell
+RockstarRetryFixed.exe --dry-run
+RockstarRetryFixed.exe --max-clicks 10
+RockstarRetryFixed.exe --hover-ticks 2
+RockstarRetryFixed.exe --hotkey F8 --kill-key Esc
+RockstarRetryFixed.exe --verbose
+RockstarRetryFixed.exe --config config.json
+```
+
+CLI flags override values from `config.json`. See [INSTALL.md](INSTALL.md) or
+[windows/README.md](windows/README.md) for the full option list.
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Acknowledgments
 
 The original idea for this project came from **LordDracula**. The Linux port,
-packaging and documentation are maintained by **NicolaeBlackfang**. See
-[CREDITS.md](CREDITS.md) for details.
+C# rewrite, packaging and documentation are maintained by **NicolaeBlackfang**.
+See [CREDITS.md](CREDITS.md) for details.
 
 ## License
 

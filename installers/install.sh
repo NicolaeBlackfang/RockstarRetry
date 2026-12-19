@@ -4,11 +4,11 @@
 #   curl -fsSL https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/installers/install.sh | bash
 #
 # Environment overrides:
-#   VERSION=v1.1.0  INSTALL_DIR=~/.local/share/rockstar-retry
+#   VERSION=v1.2.0  INSTALL_DIR=~/.local/share/rockstar-retry
 set -euo pipefail
 
 REPO="${REPO:-NicolaeBlackfang/RockstarRetry}"
-VERSION="${VERSION:-v1.1.0}"
+VERSION="${VERSION:-v1.2.0}"
 BASE="https://github.com/${REPO}/releases/download/${VERSION}"
 INSTALL_DIR="${INSTALL_DIR:-${HOME}/.local/share/rockstar-retry}"
 

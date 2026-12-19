@@ -1,7 +1,7 @@
 # Installation
 
 Everything is downloaded directly from GitHub. Pick **one** of the methods below.
-Current version: **1.1.0**.
+Current version: **1.2.0**.
 
 ## One-command installers (recommended)
 
@@ -20,7 +20,7 @@ rockstar-retry              # GUI (needs python3-tk)
 rockstar-retry --headless   # console mode (no tkinter needed)
 ```
 
-Set `VERSION=v1.0.0` to install an older release.
+Set `VERSION=v1.1.0` to install an older release.
 
 ### Windows (PowerShell 5+ or 7)
 
@@ -47,13 +47,13 @@ Assets are hosted on the versioned GitHub Release.
 Download, verify, extract and run in one line:
 
 ```bash
-u=https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0; curl -fsSL $u/RockstarRetryFixed-Linux.zip -o ~/RockstarRetryFixed-Linux.zip && curl -fsSL $u/SHA256SUMS -o ~/SHA256SUMS && (cd ~ && sha256sum -c SHA256SUMS --ignore-missing) && unzip -oq ~/RockstarRetryFixed-Linux.zip -d ~/rockstar-retry && chmod +x ~/rockstar-retry/linux/Start-Retry.sh ~/rockstar-retry/linux/RockstarRetryFixed.py && ~/rockstar-retry/linux/Start-Retry.sh
+u=https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.2.0; curl -fsSL $u/RockstarRetryFixed-Linux.zip -o ~/RockstarRetryFixed-Linux.zip && curl -fsSL $u/SHA256SUMS -o ~/SHA256SUMS && (cd ~ && sha256sum -c SHA256SUMS --ignore-missing) && unzip -oq ~/RockstarRetryFixed-Linux.zip -d ~/rockstar-retry && chmod +x ~/rockstar-retry/linux/Start-Retry.sh ~/rockstar-retry/linux/RockstarRetryFixed.py && ~/rockstar-retry/linux/Start-Retry.sh
 ```
 
 Just download the archive:
 
 ```bash
-curl -fLO https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0/RockstarRetryFixed-Linux.zip
+curl -fLO https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.2.0/RockstarRetryFixed-Linux.zip
 ```
 
 ### Windows
@@ -61,13 +61,13 @@ curl -fLO https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1
 Download, verify, extract and run in one line:
 
 ```powershell
-$u='https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0'; $z="$env:USERPROFILE\GTA-Retry-Fixed.zip"; irm "$u/GTA-Retry-Fixed.zip" -OutFile $z; $s=(irm "$u/SHA256SUMS") | Where-Object { $_ -match ' GTA-Retry-Fixed\.zip$' } | Select-Object -First 1; if ($s -and $s.Split()[0] -ne (Get-FileHash -Algorithm SHA256 -Path $z).Hash.ToLowerInvariant()) { throw 'Checksum mismatch' }; $d="$env:USERPROFILE\rockstar-retry"; Expand-Archive $z -DestinationPath $d -Force; & "$d\Start-Retry.cmd"
+$u='https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.2.0'; $z="$env:USERPROFILE\GTA-Retry-Fixed.zip"; irm "$u/GTA-Retry-Fixed.zip" -OutFile $z; $s=(irm "$u/SHA256SUMS") | Where-Object { $_ -match ' GTA-Retry-Fixed\.zip$' } | Select-Object -First 1; if ($s -and $s.Split()[0] -ne (Get-FileHash -Algorithm SHA256 -Path $z).Hash.ToLowerInvariant()) { throw 'Checksum mismatch' }; $d="$env:USERPROFILE\rockstar-retry"; Expand-Archive $z -DestinationPath $d -Force; & "$d\Start-Retry.cmd"
 ```
 
 Just download the archive:
 
 ```powershell
-irm https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0/GTA-Retry-Fixed.zip -OutFile GTA-Retry-Fixed.zip
+irm https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.2.0/GTA-Retry-Fixed.zip -OutFile GTA-Retry-Fixed.zip
 ```
 
 ## Requirements
@@ -76,12 +76,15 @@ irm https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0/G
 `tkinter` (`python3-tk`) is needed only for the GUI; without it use `--headless`.
 `ffmpeg` is an optional screen-capture fallback.
 
-**Windows:** .NET Framework 4.0 or newer (the original WinForms executable).
+**Windows:** Windows 7 or newer with .NET Framework 4.0 or newer. The
+downloaded `RockstarRetryFixed.exe` is the new v1.2.0 build; the original
+executable is also included as `RockstarRetryFixed-original.exe`.
 
-## Linux options
+## Options (both builds)
 
 CLI flags override values from `config.json` (copy `config.example.json` to
-`config.json` to get started):
+`config.json` to get started). The Windows build accepts the same flags except
+`--headless` and `--selftest`; it also supports `--version`.
 
 ```
 --config PATH          JSON settings file (default: ./config.json if present)
@@ -107,12 +110,12 @@ Config keys: `interval`, `cooldown_seconds`, `threshold`, `hotkey`, `kill_key`,
 
 ```bash
 # Linux/macOS
-VERSION=v1.0.0 INSTALL_DIR=/opt/rockstar-retry \
+VERSION=v1.1.0 INSTALL_DIR=/opt/rockstar-retry \
   bash <(curl -fsSL https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/installers/install.sh)
 ```
 
 ```powershell
-$env:VERSION = "v1.0.0"
+$env:VERSION = "v1.1.0"
 irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/installers/install.ps1 | iex
 ```
 
@@ -122,7 +125,7 @@ irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/instal
 2. Hover the cursor over the yellow **RETRY** button.
 3. Press **F9** to toggle monitoring ON (`ON - Monitoring`) / OFF (`OFF - Paused`).
 4. The helper clicks automatically and then waits 180 seconds before another click.
-5. Press **Esc** to stop immediately (Linux build).
+5. Press **Esc** to stop immediately.
 
 ## Uninstall
 
@@ -132,7 +135,7 @@ irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/instal
 
 ## Credits and license
 
-Original idea by **LordDracula**; Linux port and maintenance by
+Original idea by **LordDracula**; Linux port, C# rewrite and maintenance by
 **NicolaeBlackfang**. See [CREDITS.md](CREDITS.md).
 
 Licensed under the [MIT License](LICENSE) — Copyright (c) 2026 NicolaeBlackfang

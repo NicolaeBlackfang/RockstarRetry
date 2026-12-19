@@ -6,11 +6,13 @@
 
 ## Development and maintenance
 
-**NicolaeBlackfang** — Linux port, packaging, installers and documentation.
+**NicolaeBlackfang** — Linux port, C# rewrite, packaging, installers and documentation.
 
 ## Components
 
-- `windows/` — original Windows build (`RockstarRetryFixed.exe`, `Start-Retry.cmd`)
+- `windows/` — Windows builds: the new `RockstarRetryFixed.exe` (from the C#
+  source below) and the untouched `RockstarRetryFixed-original.exe`
+- `windows-src/` — C# source for the feature-rich Windows build (.NET 4.0)
 - `linux/` — Linux reimplementation using Python 3 standard library only
 - `packages/` — distributable archives for both platforms
 - `installers/` — one-command installation scripts

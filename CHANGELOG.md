@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0
+
+- **Windows feature parity:** published the C# source under `windows-src/` and
+  rebuilt `RockstarRetryFixed.exe` with config files, `--dry-run`, configurable
+  hotkey and kill key, hover confirmation, click limit, click counter, logging
+  and `--version`. Targets .NET Framework 4.0.
+- The original Windows executable is preserved as `windows/RockstarRetryFixed-original.exe`.
+- Windows package now includes `config.example.json`, `README.md` and the
+  license/credits files.
+- `Start-Retry.cmd` now launches the feature-rich build.
+- Linux app version bumped to 1.2.0.
+
 ## 1.1.0
 
 - Added JSON configuration file support (`config.json`, `--config`) with
