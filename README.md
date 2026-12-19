@@ -9,6 +9,8 @@ Auto-click the yellow **RETRY** button in the Rockstar Games Launcher, with a
 RockstarRetry/
 ├── README.md                  this file
 ├── INSTALL.md                 full installation guide
+├── LICENSE                    MIT license
+├── CREDITS.md                 original idea and contributor credits
 ├── installers/                one-command installers
 │   ├── install.sh             Linux / macOS / WSL
 │   └── install.ps1            Windows (PowerShell)
@@ -68,3 +70,15 @@ irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/packag
 4. The helper clicks automatically, then waits 180 seconds before clicking again.
 
 See [INSTALL.md](INSTALL.md) for requirements, overrides and uninstall steps.
+
+## Acknowledgments
+
+The original idea for this project came from **LordDracula**. The Linux port,
+packaging and documentation are maintained by **NicolaeBlackfang**. See
+[CREDITS.md](CREDITS.md) for details.
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 NicolaeBlackfang
+and LordDracula. You may use, modify and redistribute it as long as the license
+notice is included.

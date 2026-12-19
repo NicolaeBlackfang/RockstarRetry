@@ -47,3 +47,9 @@ Optional flags:
   Wine/Proton), since X11 is used to read the screen and input state.
 - The original Windows build (`../windows/Start-Retry.cmd` and
   `../windows/RockstarRetryFixed.exe`) is left untouched.
+
+## Credits and license
+
+Original idea by **LordDracula**. Linux port by **NicolaeBlackfang**.
+Licensed under the MIT License, Copyright (c) 2026 NicolaeBlackfang and
+LordDracula. See `../CREDITS.md` and `../LICENSE` in the repository root.

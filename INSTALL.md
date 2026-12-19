@@ -98,3 +98,11 @@ irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/instal
 - Installer (Linux): `rm -rf ~/.local/share/rockstar-retry ~/.local/bin/rockstar-retry ~/.local/share/applications/rockstar-retry.desktop`
 - Installer (Windows): delete `%LOCALAPPDATA%\RockstarRetryFixed` and the Start Menu shortcut.
 - Direct download: delete `~/rockstar-retry` (Linux) or `%USERPROFILE%\rockstar-retry` (Windows).
+
+## Credits and license
+
+Original idea by **LordDracula**; Linux port and maintenance by
+**NicolaeBlackfang**. See [CREDITS.md](CREDITS.md).
+
+Licensed under the [MIT License](LICENSE) — Copyright (c) 2026 NicolaeBlackfang
+and LordDracula. Redistributions must include the license notice.

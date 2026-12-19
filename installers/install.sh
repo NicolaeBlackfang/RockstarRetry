@@ -24,6 +24,11 @@ curl -fsSL "${BASE}/packages/linux/RockstarRetryFixed-Linux.zip" -o "${TMP}/linu
 mkdir -p "$INSTALL_DIR"
 unzip -oq "${TMP}/linux.zip" -d "$TMP/pkg"
 cp -f "$TMP/pkg/linux/"* "$INSTALL_DIR/"
+for doc in LICENSE CREDITS.md; do
+    if [ -f "$TMP/pkg/$doc" ]; then
+        cp -f "$TMP/pkg/$doc" "$INSTALL_DIR/"
+    fi
+done
 chmod +x "$INSTALL_DIR/Start-Retry.sh" "$INSTALL_DIR/RockstarRetryFixed.py"
 
 mkdir -p "${HOME}/.local/bin"
