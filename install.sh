@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# One-command installer for Linux / macOS / WSL.
+#
+#   curl -fsSL https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/install.sh | bash
+#
+# Environment overrides:
+#   REPO=owner/repo  BRANCH=main  INSTALL_DIR=~/.local/share/rockstar-retry
+set -euo pipefail
+
+REPO="${REPO:-NicolaeBlackfang/RockstarRetry}"
+BRANCH="${BRANCH:-main}"
+BASE="https://raw.githubusercontent.com/${REPO}/${BRANCH}"
+INSTALL_DIR="${INSTALL_DIR:-${HOME}/.local/share/rockstar-retry}"
+
+command -v curl >/dev/null || { echo "error: curl is required" >&2; exit 1; }
+command -v unzip >/dev/null || { echo "error: unzip is required" >&2; exit 1; }
+
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+
+echo "==> Downloading RockstarRetryFixed for Linux from ${REPO} (${BRANCH})"
+curl -fsSL "${BASE}/RockstarRetryFixed-Linux.zip" -o "${TMP}/linux.zip"
+
+mkdir -p "$INSTALL_DIR"
+unzip -oq "${TMP}/linux.zip" -d "$TMP/pkg"
+cp -f "$TMP/pkg/linux/"* "$INSTALL_DIR/"
+chmod +x "$INSTALL_DIR/Start-Retry.sh" "$INSTALL_DIR/RockstarRetryFixed.py"
+
+mkdir -p "${HOME}/.local/bin"
+ln -sf "${INSTALL_DIR}/Start-Retry.sh" "${HOME}/.local/bin/rockstar-retry"
+
+mkdir -p "${HOME}/.local/share/applications"
+cat > "${HOME}/.local/share/applications/rockstar-retry.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Rockstar Retry
+Comment=Auto-click the Rockstar Games Launcher RETRY button
+Exec=${INSTALL_DIR}/Start-Retry.sh
+Terminal=false
+Categories=Game;Utility;
+EOF
+
+echo
+echo "Installed to: ${INSTALL_DIR}"
+echo "Run with:     ${HOME}/.local/bin/rockstar-retry"
+echo "              (or just 'rockstar-retry' if ~/.local/bin is on your PATH)"
+echo "GUI needs tkinter (python3-tk). Without it, 'rockstar-retry --headless' works."

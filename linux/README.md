@@ -1,0 +1,49 @@
+# RockstarRetryFixed for Linux
+
+This is a Linux port of the Windows tool in `../working/`. It keeps the same
+behaviour:
+
+- Small always-on-top window titled **Rockstar Retry** (top-right of the screen)
+- **F9** toggles monitoring ON / OFF (`ON - Monitoring` / `OFF - Paused`)
+- Only acts while the cursor is over a window titled **Rockstar Games Launcher**
+- Samples a 24x16 pixel box around the cursor for the yellow RETRY button
+- Clicks when at least 55% of the sampled pixels are yellow, and only if the
+  mouse stayed still on the same window
+- 180 second cooldown after each click
+
+## Requirements
+
+- Python 3 (standard library only — no pip packages needed)
+- An X11 session, or XWayland (the display must be set in `DISPLAY`)
+- `libX11` and, for clicking, `libXtst` (both standard on X11 desktops).
+  If `libXtst` is missing, `xdotool` is used as a fallback.
+- `tkinter` for the GUI (`python3-tk` on Debian/Ubuntu, `tk` on Arch/Fedora).
+  Without it the app automatically falls back to a headless console mode.
+- `ffmpeg` is an optional fallback for screen capture if `XGetImage` fails.
+
+## Usage
+
+```bash
+chmod +x Start-Retry.sh
+./Start-Retry.sh                 # GUI mode (default)
+./Start-Retry.sh --headless      # console mode, logs status changes
+```
+
+Optional flags:
+
+```
+--interval 1000     monitor poll interval in milliseconds
+--cooldown 180      seconds to wait after a click
+--threshold 0.55    fraction of yellow pixels required (0.0 - 1.0)
+--selftest          run built-in checks and exit
+```
+
+## Notes
+
+- Hover the mouse over the yellow **RETRY** button in the Rockstar Games
+  Launcher window and leave it there. The helper clicks automatically when the
+  button appears.
+- On a Wayland-only session the launcher must be running under XWayland (e.g.
+  Wine/Proton), since X11 is used to read the screen and input state.
+- The original Windows build (`../working/Start-Retry.cmd` and
+  `../working/RockstarRetryFixed.exe`) is left untouched.
