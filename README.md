@@ -1,7 +1,7 @@
 # RockstarRetry
 
 Auto-click the yellow **RETRY** button in the Rockstar Games Launcher, with a
-180-second cooldown. Available for Windows and Linux.
+180-second cooldown. Available for Windows and Linux. Current version: **1.1.0**.
 
 ## Folder structure
 
@@ -9,12 +9,14 @@ Auto-click the yellow **RETRY** button in the Rockstar Games Launcher, with a
 RockstarRetry/
 ├── README.md                  this file
 ├── INSTALL.md                 full installation guide
+├── CHANGELOG.md               release history
 ├── LICENSE                    MIT license
 ├── CREDITS.md                 original idea and contributor credits
+├── config.example.json        example Linux configuration
 ├── installers/                one-command installers
 │   ├── install.sh             Linux / macOS / WSL
 │   └── install.ps1            Windows (PowerShell)
-├── packages/                  ready-to-download archives
+├── packages/                  source archives (also published as Releases)
 │   ├── linux/RockstarRetryFixed-Linux.zip
 │   └── windows/GTA-Retry-Fixed.zip
 ├── linux/                     Linux source
@@ -38,28 +40,28 @@ curl -fsSL https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main
 irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/installers/install.ps1 | iex
 ```
 
-## Direct download from GitHub (no installer)
+## Direct download from GitHub Releases (no installer)
 
-### Linux — download, extract and run in one command
+### Linux — download, verify, extract and run in one command
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/packages/linux/RockstarRetryFixed-Linux.zip -o ~/rockstar-retry-linux.zip && unzip -oq ~/rockstar-retry-linux.zip -d ~/rockstar-retry && chmod +x ~/rockstar-retry/linux/Start-Retry.sh ~/rockstar-retry/linux/RockstarRetryFixed.py && ~/rockstar-retry/linux/Start-Retry.sh
+u=https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0; curl -fsSL $u/RockstarRetryFixed-Linux.zip -o ~/RockstarRetryFixed-Linux.zip && curl -fsSL $u/SHA256SUMS -o ~/SHA256SUMS && (cd ~ && sha256sum -c SHA256SUMS --ignore-missing) && unzip -oq ~/RockstarRetryFixed-Linux.zip -d ~/rockstar-retry && chmod +x ~/rockstar-retry/linux/Start-Retry.sh ~/rockstar-retry/linux/RockstarRetryFixed.py && ~/rockstar-retry/linux/Start-Retry.sh
 ```
 
 Download only:
 ```bash
-curl -fLO https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/packages/linux/RockstarRetryFixed-Linux.zip
+curl -fLO https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0/RockstarRetryFixed-Linux.zip
 ```
 
-### Windows — download, extract and run in one command
+### Windows — download, verify, extract and run in one command
 
 ```powershell
-$u='https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/packages/windows/GTA-Retry-Fixed.zip'; $z="$env:USERPROFILE\rockstar-retry-windows.zip"; $d="$env:USERPROFILE\rockstar-retry"; irm $u -OutFile $z; Expand-Archive $z -DestinationPath $d -Force; & "$d\Start-Retry.cmd"
+$u='https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0'; $z="$env:USERPROFILE\GTA-Retry-Fixed.zip"; irm "$u/GTA-Retry-Fixed.zip" -OutFile $z; $s=(irm "$u/SHA256SUMS") | Where-Object { $_ -match ' GTA-Retry-Fixed\.zip$' } | Select-Object -First 1; if ($s -and $s.Split()[0] -ne (Get-FileHash -Algorithm SHA256 -Path $z).Hash.ToLowerInvariant()) { throw 'Checksum mismatch' }; $d="$env:USERPROFILE\rockstar-retry"; Expand-Archive $z -DestinationPath $d -Force; & "$d\Start-Retry.cmd"
 ```
 
 Download only:
 ```powershell
-irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/packages/windows/GTA-Retry-Fixed.zip -OutFile GTA-Retry-Fixed.zip
+irm https://github.com/NicolaeBlackfang/RockstarRetry/releases/download/v1.1.0/GTA-Retry-Fixed.zip -OutFile GTA-Retry-Fixed.zip
 ```
 
 ## Usage
@@ -68,8 +70,26 @@ irm https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/packag
 2. Hover the cursor over the yellow **RETRY** button.
 3. Press **F9** to toggle monitoring `ON - Monitoring` / `OFF - Paused`.
 4. The helper clicks automatically, then waits 180 seconds before clicking again.
+5. Press **Esc** for an immediate emergency stop.
 
-See [INSTALL.md](INSTALL.md) for requirements, overrides and uninstall steps.
+## Safety and configuration (Linux build)
+
+The Windows executable is the original build. These new options apply to the
+Linux build:
+
+```bash
+./Start-Retry.sh --dry-run                # log decisions, never click
+./Start-Retry.sh --max-clicks 10          # stop after 10 clicks
+./Start-Retry.sh --hover-ticks 2          # require 2 consecutive detections
+./Start-Retry.sh --hotkey F8 --kill-key Esc
+./Start-Retry.sh --verbose --headless
+./Start-Retry.sh --config config.json    # JSON settings; see config.example.json
+```
+
+CLI flags override values from `config.json`. See [INSTALL.md](INSTALL.md) for
+the full option list.
+
+See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Acknowledgments
 

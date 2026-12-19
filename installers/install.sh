@@ -4,12 +4,12 @@
 #   curl -fsSL https://raw.githubusercontent.com/NicolaeBlackfang/RockstarRetry/main/installers/install.sh | bash
 #
 # Environment overrides:
-#   REPO=owner/repo  BRANCH=main  INSTALL_DIR=~/.local/share/rockstar-retry
+#   VERSION=v1.1.0  INSTALL_DIR=~/.local/share/rockstar-retry
 set -euo pipefail
 
 REPO="${REPO:-NicolaeBlackfang/RockstarRetry}"
-BRANCH="${BRANCH:-main}"
-BASE="https://raw.githubusercontent.com/${REPO}/${BRANCH}"
+VERSION="${VERSION:-v1.1.0}"
+BASE="https://github.com/${REPO}/releases/download/${VERSION}"
 INSTALL_DIR="${INSTALL_DIR:-${HOME}/.local/share/rockstar-retry}"
 
 command -v curl >/dev/null || { echo "error: curl is required" >&2; exit 1; }
@@ -18,13 +18,20 @@ command -v unzip >/dev/null || { echo "error: unzip is required" >&2; exit 1; }
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-echo "==> Downloading RockstarRetryFixed for Linux from ${REPO} (${BRANCH})"
-curl -fsSL "${BASE}/packages/linux/RockstarRetryFixed-Linux.zip" -o "${TMP}/linux.zip"
+echo "==> Downloading RockstarRetryFixed for Linux ${VERSION} from ${REPO}"
+curl -fsSL "${BASE}/RockstarRetryFixed-Linux.zip" -o "${TMP}/RockstarRetryFixed-Linux.zip"
+
+if command -v sha256sum >/dev/null && curl -fsSL "${BASE}/SHA256SUMS" -o "${TMP}/SHA256SUMS"; then
+    (cd "$TMP" && sha256sum -c SHA256SUMS --ignore-missing) || {
+        echo "error: checksum verification failed" >&2
+        exit 1
+    }
+fi
 
 mkdir -p "$INSTALL_DIR"
-unzip -oq "${TMP}/linux.zip" -d "$TMP/pkg"
+unzip -oq "${TMP}/RockstarRetryFixed-Linux.zip" -d "$TMP/pkg"
 cp -f "$TMP/pkg/linux/"* "$INSTALL_DIR/"
-for doc in LICENSE CREDITS.md; do
+for doc in LICENSE CREDITS.md config.example.json CHANGELOG.md; do
     if [ -f "$TMP/pkg/$doc" ]; then
         cp -f "$TMP/pkg/$doc" "$INSTALL_DIR/"
     fi

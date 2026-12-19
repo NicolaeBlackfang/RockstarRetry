@@ -1,0 +1,13 @@
+{
+  "interval": 1000,
+  "cooldown_seconds": 180,
+  "threshold": 0.55,
+  "hotkey": "F9",
+  "kill_key": "Esc",
+  "launcher_title": "Rockstar Games Launcher",
+  "hover_ticks": 2,
+  "max_clicks": 50,
+  "dry_run": false,
+  "headless": false,
+  "verbose": false
+}

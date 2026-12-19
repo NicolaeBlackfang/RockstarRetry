@@ -32,11 +32,23 @@ chmod +x Start-Retry.sh
 Optional flags:
 
 ```
---interval 1000     monitor poll interval in milliseconds
---cooldown 180      seconds to wait after a click
---threshold 0.55    fraction of yellow pixels required (0.0 - 1.0)
+--config PATH       JSON settings (default: ./config.json if present)
+--interval MS       monitor poll interval in milliseconds
+--cooldown SECONDS  seconds to wait after a click
+--threshold 0..1    fraction of yellow pixels required
+--hotkey KEY        toggle key: F8-F12, Esc, Pause, Scroll_Lock (default F9)
+--kill-key KEY      emergency stop key (default Esc)
+--launcher-title T  window title to watch
+--hover-ticks N     consecutive detections before clicking
+--max-clicks N      stop after N clicks (0 = unlimited)
+--dry-run           log decisions without clicking
+--verbose           debug-level decision logs
+--version           print version
 --selftest          run built-in checks and exit
 ```
+
+Copy `../config.example.json` to `config.json` to configure without flags. CLI
+flags override the config file.
 
 ## Notes
 
